@@ -7,15 +7,22 @@ export interface Experience {
   location: string
   description: string[]
   techStack: string[]
+  // Promotions within the same company, newest first.
+  roles?: { title: string; duration: string; note?: string }[]
 }
 
 export const experiences: Experience[] = [
   {
     id: 3,
     company: "Pipeline AI",
-    role: "Frontend Developer Intern",
-    duration: "Jan 2026 – Jul 2026",
+    role: "Software Engineer",
+    duration: "Jan 2026 – Present",
     location: "Remote",
+    roles: [
+      { title: "Software Engineer", duration: "Oct 2026 – Present", note: "Full-time" },
+      { title: "Full Stack Developer", duration: "Aug 2026 – Sep 2026" },
+      { title: "Frontend Developer Intern", duration: "Jan 2026 – Jul 2026" },
+    ],
     description: [
       "Developed scalable, production-ready frontend applications from Figma designs using Next.js, TypeScript, and Tailwind CSS, focusing on responsive, maintainable, and user-centric experiences.",
       "Built reusable frontend systems including config-driven rendering, modular feature-based architecture, and standardized API integration layers, enabling dynamic page generation and improved scalability.",

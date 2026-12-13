@@ -2,6 +2,9 @@
 
 import { useState, FormEvent } from "react"
 
+const fieldClass =
+  "w-full bg-paper border-2 border-ink rounded-lg px-3 py-2 text-[14px] text-ink placeholder-ink/40 focus:outline-none focus:bg-white"
+
 export default function ContactForm() {
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
@@ -35,7 +38,7 @@ export default function ContactForm() {
 
       form.reset()
       setSuccess(true)
-    } catch (err) {
+    } catch {
       setError("Something went wrong. Please try again.")
     } finally {
       setLoading(false)
@@ -43,91 +46,21 @@ export default function ContactForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="max-w-xl w-full bg-white border border-[#EAEAEA] rounded-2xl p-6 sm:p-8 shadow-[0_1px_3px_rgba(0,0,0,0.01),0_2px_8px_rgba(0,0,0,0.015)] space-y-8"
-    >
-      {/* Name & Email */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-[11px] font-mono uppercase tracking-wider text-[#787774] mb-2 font-bold">
-            Name *
-          </label>
-          <input
-            name="name"
-            required
-            placeholder="Introduce yourself..."
-            className="
-              w-full bg-transparent border-b border-[#EAEAEA]
-              py-2.5 text-base text-[#2F3437] placeholder-[#787774]/40
-              focus:outline-none focus:border-[#111111] transition-colors
-            "
-          />
-        </div>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+      <input name="name" required placeholder="Your name" className={fieldClass} />
+      <input name="email" type="email" required placeholder="you@email.com" className={fieldClass} />
+      <textarea name="message" rows={5} required placeholder="Say hi, pitch a project…" className={`${fieldClass} resize-none`} />
 
-        <div>
-          <label className="block text-[11px] font-mono uppercase tracking-wider text-[#787774] mb-2 font-bold">
-            Email Address *
-          </label>
-          <input
-            name="email"
-            type="email"
-            required
-            placeholder="where_can_i@reply.com"
-            className="
-              w-full bg-transparent border-b border-[#EAEAEA]
-              py-2.5 text-base text-[#2F3437] placeholder-[#787774]/40
-              focus:outline-none focus:border-[#111111] transition-colors
-            "
-          />
-        </div>
-      </div>
+      <button
+        type="submit"
+        disabled={loading}
+        className="paper-card bg-coral rounded-lg py-2.5 text-[13px] font-bold uppercase tracking-wider active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-60 cursor-pointer"
+      >
+        {loading ? "Sending…" : "Send message"}
+      </button>
 
-      {/* Message */}
-      <div>
-        <label className="block text-[11px] font-mono uppercase tracking-wider text-[#787774] mb-2 font-bold">
-          Message *
-        </label>
-        <textarea
-          name="message"
-          rows={4}
-          required
-          placeholder="Tell me about your project, idea, or B2B scalability goals..."
-          className="
-            w-full bg-transparent border-b border-[#EAEAEA]
-            py-2.5 text-base text-[#2F3437] placeholder-[#787774]/40 resize-none
-            focus:outline-none focus:border-[#111111] transition-colors
-          "
-        />
-      </div>
-
-      {/* Submit */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
-        <button
-          type="submit"
-          disabled={loading}
-          className="
-            rounded-lg border border-[#EAEAEA] bg-[#111111]
-            px-6 py-2.5 text-xs font-mono font-bold text-white
-            transition hover:bg-[#2F3437] active:scale-[0.98] active:translate-y-[0.5px]
-            disabled:opacity-50 cursor-pointer shadow-[0_2px_8px_rgba(0,0,0,0.05)]
-          "
-        >
-          {loading ? "SENDING..." : "SEND MESSAGE"}
-        </button>
-
-        {success && (
-          <p className="text-xs font-mono text-emerald-600 font-semibold animate-pulse">
-            TRANSMISSION SUCCESSFUL — I’LL RESPOND SOON.
-          </p>
-        )}
-
-        {error && (
-          <p className="text-xs font-mono text-red-600 font-semibold">
-            {error.toUpperCase()}
-          </p>
-        )}
-      </div>
+      {success && <p className="text-[12px] font-semibold text-teal">Sent! I&apos;ll reply soon.</p>}
+      {error && <p className="text-[12px] font-semibold text-coral">{error}</p>}
     </form>
   )
 }
